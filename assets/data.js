@@ -11,11 +11,12 @@ window.DATA = {
     { year: 2026, kind: 'paper', first: true, topic: 'tomography',
       title: 'Strong Lensing Tomography: Double and pseudo multi-source plane strong gravitational lensing to constrain dark energy',
       authors: ['P. Sharma', 'S. Birrer', 'N. Khadka', 'T. Anguita', 'A. Bolton', 'S. Erickson'], etal: true,
-      venue: 'Preprint', arxiv: '2607.01005' },
+      venue: 'JCAP 12 (2026) 032', doi: '10.1088/793520261027144059', arxiv: '2607.01005',
+      github: 'https://github.com/timedilatesme/pdspl-analysis' },
     { year: 2026, kind: 'paper', topic: 'corona',
       title: 'Linear Polarimetry of the Solar Corona During the Total Solar Eclipse of 8 April 2024: Multi-Band Observations and HDR Imaging',
       authors: ['S. Singh', 'P. Sharma', 'B. Arora', 'S. Burman', 'C. Gandhi'],
-      venue: 'Solar Physics 301, 163', arxiv: '2610.26231' },
+      venue: 'Solar Physics 301, 163', doi: '10.1007/s11207-026-02763-6', arxiv: '2610.26231' },
     { year: 2026, kind: 'paper', topic: 'microlensing',
       title: 'Neglecting Dynamical Microlensing Can Bias Accretion Disk Size Measurements at the Population Level',
       authors: ['J. Fagin', 'J.H.H. Chan', 'C. Stone', 'H. Best', 'P. Sharma', 'S. Miskiewicz', "M. O'Dowd"], etal: true,
@@ -43,7 +44,7 @@ window.DATA = {
     { year: 2024, kind: 'paper', topic: 'magnetic-fields',
       title: 'Investigation of the radial profile of galactic magnetic fields using rotation measure of background quasars',
       authors: ['S. Burman', 'P. Sharma', 'S. Malik', 'S. Singh'],
-      venue: 'JCAP 08 (2024) 063', arxiv: '2405.09623' },
+      venue: 'JCAP 08 (2024) 063', doi: '10.1088/1475-7516/2024/08/063', arxiv: '2405.09623' },
   ],
 
   // ---------- research topics: one card on the home page and one page (research/<slug>.html) each, in this order ----------
@@ -70,6 +71,17 @@ window.DATA = {
       text: 'A magnetic field rotates the polarization of radio light passing through it. Using 59 quasars seen behind galaxies traced by Mg II absorbers, we found the field is stronger close to these galaxies than farther out in their halos.',
       thumb: 'magnetic-fields',
       alt: 'Schematic: polarized light from a background quasar passes through the magnetized halo of a foreground galaxy at impact parameter D, and its polarization angle turns.' },
+  ],
+
+  // ---------- ongoing work (in preparation; shown on the home page and linked to its research topic) ----------
+  // status: short label.  area: subfield tag.  topic: a research slug above.
+  ongoing: [
+    { slug: 'joint-lens-gp', status: 'In preparation', area: 'Methodology · JAX', topic: 'microlensing',
+      title: 'Joint multi-band light-curve inference for strongly lensed AGN',
+      text: 'A scalable JAX Gaussian-process framework that jointly models cosmological time delays, inter-band continuum reverberation lags, intrinsic quasar variability and chromatic microlensing across seasonal gaps, yielding calibrated microlensing-only light curves for observed quasars and Rubin LSST samples.' },
+    { slug: 'lagn-micro-forecast', status: 'In preparation', area: 'Rubin LSST · forecasts', topic: 'microlensing',
+      title: 'LSST lensed-AGN microlensing forecasts for accretion disks and compact dark matter',
+      text: 'End-to-end population simulations combining SLSim, GPU-accelerated microcaustics and realistic Rubin OpSim cadences to forecast high-magnification event yields across survey years and test sensitivity to accretion-disk structure, stellar mass functions, compact dark matter and dynamical magnification maps.' },
   ],
 
   // ---------- everything below also builds the CV (cv/cvmain.tex, via tools/build_cv.py) ----------
@@ -126,18 +138,18 @@ window.DATA = {
     { name: 'LSST Strong Lensing Science Collaboration (SLSC)', url: 'https://sites.google.com/view/lsst-stronglensing' },
   ],
   experience: [ // research experience, newest first
-    { title: 'Probing Accretion Disk Sizes with Microlensing of Lensed AGN Light Curves from LSST', dates: 'Apr. 2025 – Present',
+    { title: 'Lensed-AGN Microlensing Inference and Rubin LSST Population Forecasts', dates: 'Apr. 2025 – Present',
       people: 'Collaborators: <a href="https://sibirrer.github.io">Prof. Simon Birrer</a>, Dr. Joshua Fagin, Dr. Henry Best, and others',
       points: [
-        'Using simulations to train a simulation-based-inference forward model that learns how microlensing alters the multi-band light curves of strongly lensed AGN, with realistic LSST cadences, time-variable microlensing, and realistic source-quasar and deflector populations.',
-        'Aiming to constrain the temperature power-law slope, black-hole mass and wavelength dependence of disk size for AGN accretion disks in the thin-disk model.',
+        'Developing a scalable JAX Gaussian-process framework (joint-lens-gp) to jointly infer cosmological time delays, inter-band continuum reverberation lags, intrinsic AGN variability and chromatic microlensing across seasonal gaps.',
+        'Building an end-to-end Rubin LSST lensed-AGN microlensing simulation and forecasting pipeline with SLSim, GPU-accelerated microcaustics and OpSim cadences to forecast high-magnification event yields and sensitivity to accretion-disk physics, stellar mass functions, compact dark matter and dynamical magnification maps.',
       ] },
-    { title: 'Constraining Dark Energy with Pseudo-Double-Source-Plane Strong Gravitational Lenses', dates: 'Apr. 2025 – Present',
+    { title: 'Constraining Dark Energy with Pseudo-Double-Source-Plane Strong Gravitational Lenses', dates: 'Apr. 2025 – Dec. 2026',
       people: 'Supervisor: <a href="https://sibirrer.github.io">Prof. Simon Birrer</a>, Department of Physics & Astronomy, Stony Brook University',
       points: [
-        'Pairing single-source-plane galaxy–galaxy lenses with near-identical deflectors to mimic double-source-plane lenses, which avoids the intermediate source’s mass and its mass-sheet degeneracy.',
-        'With the LSST Y10 galaxy–galaxy lens sample, forecast constraints on flat w₀wₐCDM reach σ(w₀) ≈ 0.27.',
-        'Establishes pseudo-DSPLs and strong lensing tomography as a complementary probe of dark energy.',
+        'Paired single-source-plane galaxy–galaxy lenses with near-identical deflectors to mimic double-source-plane lenses, bypassing the intermediate source’s mass and secondary mass-sheet degeneracy.',
+        'Forecast flat w₀wₐCDM constraints with the LSST Y10 photometric galaxy–galaxy lens sample reaching σ(w₀) ≈ 0.45 (improving to σ(w₀) ≈ 0.29 with an external Ω<sub>m</sub> prior), while constraining the population-mean mass-sheet degeneracy and mass-profile slope to ≈ 2%.',
+        'Published in JCAP 12 (2026) 032; analysis pipeline open-sourced at <a href="https://github.com/timedilatesme/pdspl-analysis">github.com/timedilatesme/pdspl-analysis</a>.',
       ] },
     { title: 'SLSim: Strong Lensing Simulation Pipeline', dates: '', // start date: to confirm
       people: 'Co-lead developer and maintainer, with the LSST Strong Lensing and Dark Energy Science Collaborations',

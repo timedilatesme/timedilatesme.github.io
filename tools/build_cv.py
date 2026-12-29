@@ -97,6 +97,7 @@ def authors(p, me):
 
 def publication(p, me):
     links = []
+    if p.get('doi'): links.append(r'\cvlink{https://doi.org/%s}{DOI}' % url(p['doi']))
     if p.get('arxiv'): links.append(r'\cvlink{https://arxiv.org/abs/%s}{arXiv:%s}' % (p['arxiv'], p['arxiv']))
     if p.get('ascl'): links.append(r'\cvlink{https://ascl.net/%s}{ascl:%s}' % (p['ascl'], p['ascl']))
     if p.get('github'): links.append(r'\cvlink{%s}{GitHub}' % url(p['github']))

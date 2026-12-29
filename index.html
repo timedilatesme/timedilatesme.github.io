@@ -48,6 +48,14 @@
   .rcard p { color:var(--soft); margin:0 0 16px; font-size:15px; line-height:1.6; }
   .rcard .go { margin-top:auto; font:500 14px var(--sans); color:var(--dim); transition:color .2s; }
   .rcard:hover .go { color:var(--amber); }
+
+  /* ---------- ongoing work cards (from DATA.ongoing) ---------- */
+  .ogrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:28px; }
+  .ocard { display:flex; flex-direction:column; }
+  .ocard h3 { margin:0 0 10px; }
+  .ocard p { color:var(--soft); margin:0 0 18px; font-size:15px; line-height:1.6; }
+  .ocard .go { margin-top:auto; font:500 14px var(--sans); color:var(--dim); transition:color .2s; }
+  .ocard:hover .go { color:var(--amber); }
   .narrow { max-width:860px; }
 
   @media (max-width:960px) {
@@ -104,6 +112,13 @@
     </div>
   </section>
 
+  <section class="sec" id="ongoing">
+    <div class="wrap">
+      <div class="sechead"><h2>Ongoing work</h2><span class="kicker" style="margin:0">In preparation</span></div>
+      <div class="ogrid" id="ogrid"></div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap"><div class="narrow">
       <div class="sechead"><h2>Selected publications</h2><a class="more" href="publications.html">All publications →</a></div>
@@ -122,6 +137,18 @@
         : `<div class="thumb"><img src="${r.img}" alt="${r.alt}" width="960" height="720" loading="lazy"></div>`}
       <div class="body"><span class="n">${r.area}</span><h3>${r.title}</h3><p>${r.text}</p><span class="go">${r.explainer ? 'Read the explainer' : 'Read more'} →</span></div>
     </a>`).join('');
+
+  // ongoing work cards come from DATA.ongoing (assets/data.js)
+  const topicBySlug = Object.fromEntries(DATA.research.map(r => [r.slug, r]));
+  document.getElementById('ogrid').innerHTML = (DATA.ongoing || []).map(o => {
+    const t = topicBySlug[o.topic];
+    return `<a class="panel ocard noico" href="research/${o.topic}.html#ongoing">
+      <span class="tag">${o.status} · ${o.area}</span>
+      <h3>${o.title}</h3>
+      <p>${o.text}</p>
+      <span class="go">${t ? t.title : 'Related research'} →</span>
+    </a>`;
+  }).join('');
 </script>
 <script src="assets/site.js"></script>
 <script src="assets/viz/sketch3d.js"></script>

@@ -19,7 +19,7 @@
     ],
     // link icons, by destination (first match wins). Add a row here for a new kind of site.
     icons: [
-      [/github\.com/, 'github'], [/scholar\.google/, 'googlescholar'], [/arxiv\.org/, 'arxiv'], [/readthedocs\.io/, 'readthedocs'],
+      [/github\.com/, 'github'], [/scholar\.google/, 'googlescholar'], [/arxiv\.org/, 'arxiv'], [/doi\.org/, 'file'], [/readthedocs\.io/, 'readthedocs'],
       [/ascl\.net/, 'code'], [/\.pdf($|[?#])/, 'file'], [/^mailto:/, 'mail'], [/^https?:/, 'globe'],
     ],
   };
@@ -53,8 +53,12 @@
   function cite(p, o = {}) {
     const n = Math.max(3, p.authors.indexOf(DATA.me) + 1), more = p.etal || p.authors.length > n; // authors up to and including me (at least three), then et al.
     const au = p.authors.slice(0, n).map(a => a === DATA.me ? `<b>${a}</b>` : esc(a)).join(', ') + (more ? ', et al.' : '');
-    const links = [p.arxiv && `<a href="https://arxiv.org/abs/${p.arxiv}">arXiv:${p.arxiv}</a>`, p.ascl && `<a href="https://ascl.net/${p.ascl}">ascl:${p.ascl}</a>`,
-      p.github && `<a href="${p.github}">GitHub</a>`].filter(Boolean).join(' ');
+    const links = [
+      p.doi && `<a href="https://doi.org/${p.doi}">DOI</a>`,
+      p.arxiv && `<a href="https://arxiv.org/abs/${p.arxiv}">arXiv:${p.arxiv}</a>`,
+      p.ascl && `<a href="https://ascl.net/${p.ascl}">ascl:${p.ascl}</a>`,
+      p.github && `<a href="${p.github}">GitHub</a>`,
+    ].filter(Boolean).join(' ');
     const kind = p.kind !== 'paper' ? `<span class="kind">${p.kind}</span>` : '';
     const meta = [p.venue, o.year !== false && p.year].filter(Boolean).map(esc).join(' · '); // the year is left out where entries are grouped by year
     return `<span class="t">${kind}${esc(p.title)}</span><span class="au">${au}${meta ? ` <span class="v">· ${meta}</span>` : ''}</span>${links ? `<span class="pl">${links}</span>` : ''}`;

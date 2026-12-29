@@ -63,9 +63,14 @@
         <p>Each image passes through the stars of the lens galaxy, and each star acts as a small lens. Mapped onto the quasar's plane, the stars form a network of caustics: curves where the magnification is very high. As the quasar, the lens galaxy and its stars move relative to each other, the images brighten and fade independently.</p>
         <p>A small source crosses a caustic sharply, a large one smoothly. The accretion disk is larger at longer wavelengths, so comparing how the images vary in different bands constrains the disk's size and its temperature profile. The quasar's own variability appears in every image, offset by the time delays; separating it from microlensing is part of the problem.</p>
         <p>Because the stars move, the caustic network itself changes. With J. Fagin and collaborators I work on simulating this dynamical microlensing quickly on GPUs, and on showing that neglecting it can bias accretion-disk size measurements across a population of lensed quasars.</p>
+        <p>Building on this, my ongoing work focuses on two linked problems for <a href="https://rubinobservatory.org">Rubin LSST</a>: a scalable JAX Gaussian-process framework that jointly infers time delays, continuum reverberation lags, intrinsic variability and chromatic microlensing across seasonal gaps, and an end-to-end population simulation pipeline combining <a href="slsim.html">SLSim</a>, GPU-accelerated microcaustics and realistic OpSim cadences to forecast high-magnification event yields and population-level sensitivity to accretion-disk physics and compact dark matter.</p>
       </div>
       <aside class="side">
-        <h3>Papers</h3>
+        <div id="ongoing">
+          <h3>In preparation</h3>
+          <ul class="pubs" id="microOngoing"></ul>
+        </div>
+        <h3 style="margin-top:28px">Papers</h3>
         <ul class="pubs" data-pubs="microlensing"></ul>
       </aside>
     </div>
@@ -75,6 +80,12 @@
 <footer class="site"></footer>
 
 <script src="../assets/data.js"></script>
+<script>
+  const ongoing = (DATA.ongoing || []).filter(o => o.topic === 'microlensing');
+  document.getElementById('microOngoing').innerHTML = ongoing.map(o =>
+    `<li class="cite"><span class="t"><span class="kind">${o.status}</span>${o.title}</span><span class="v">${o.area}</span></li>`
+  ).join('');
+</script>
 <script src="../assets/site.js"></script>
 <script src="../assets/viz/sketch3d.js"></script>
 <script src="../assets/viz/lensart.js"></script>
