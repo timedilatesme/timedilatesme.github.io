@@ -90,15 +90,19 @@ def education(D):
 
 
 def authors(p, me):
-    n = max(3, p['authors'].index(me) + 1 if me in p['authors'] else 3)   # up to and including me (at least three), then et al.
+    has_me = me in p['authors']
+    n = max(3, p['authors'].index(me) + 1 if has_me else 3)   # up to and including me (at least three), then et al.
     a = [r'\textbf{%s}' % plain(x) if x == me else plain(x) for x in p['authors'][:n]]
-    return ', '.join(a) + (', et al.' if p.get('etal') or len(p['authors']) > n else '')
+    more = p.get('etal') or len(p['authors']) > n
+    suffix = (', et al.' if has_me else r', et al. (incl.\ \textbf{%s})' % plain(me)) if more else ''
+    return ', '.join(a) + suffix
 
 
 def publication(p, me):
     links = []
     if p.get('doi'): links.append(r'\cvlink{https://doi.org/%s}{DOI}' % url(p['doi']))
     if p.get('arxiv'): links.append(r'\cvlink{https://arxiv.org/abs/%s}{arXiv:%s}' % (p['arxiv'], p['arxiv']))
+    if p.get('ads'): links.append(r'\cvlink{https://ui.adsabs.harvard.edu/abs/%s}{ADS}' % url(p['ads']))
     if p.get('ascl'): links.append(r'\cvlink{https://ascl.net/%s}{ascl:%s}' % (p['ascl'], p['ascl']))
     if p.get('github'): links.append(r'\cvlink{%s}{GitHub}' % url(p['github']))
     venue = '' if p['venue'] == 'Preprint' else plain(p['venue']) + '. '
@@ -110,7 +114,7 @@ def publications(D):
     groups = [('Peer-reviewed articles', lambda p: p['kind'] == 'paper' and p['venue'] != 'Preprint'),
               ('Preprints', lambda p: p['kind'] == 'paper' and p['venue'] == 'Preprint'),
               ('Software', lambda p: p['kind'] == 'software'),
-              ('Conference abstracts', lambda p: p['kind'] == 'abstract')]
+              ('Conference proceedings and abstracts', lambda p: p['kind'] in ('abstract', 'proceedings'))]
     L = []
     for title, keep in groups:
         ps = [p for p in P if keep(p)]

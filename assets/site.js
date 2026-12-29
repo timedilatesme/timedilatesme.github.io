@@ -19,7 +19,7 @@
     ],
     // link icons, by destination (first match wins). Add a row here for a new kind of site.
     icons: [
-      [/github\.com/, 'github'], [/scholar\.google/, 'googlescholar'], [/arxiv\.org/, 'arxiv'], [/doi\.org/, 'file'], [/readthedocs\.io/, 'readthedocs'],
+      [/github\.com/, 'github'], [/scholar\.google/, 'googlescholar'], [/arxiv\.org/, 'arxiv'], [/doi\.org|adsabs\.harvard\.edu/, 'file'], [/readthedocs\.io/, 'readthedocs'],
       [/ascl\.net/, 'code'], [/\.pdf($|[?#])/, 'file'], [/^mailto:/, 'mail'], [/^https?:/, 'globe'],
     ],
   };
@@ -51,11 +51,14 @@
   // ---------- citations: <div data-pubs="filter"> renders publications from DATA.pubs ----------
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function cite(p, o = {}) {
+    const hasMe = p.authors.includes(DATA.me);
     const n = Math.max(3, p.authors.indexOf(DATA.me) + 1), more = p.etal || p.authors.length > n; // authors up to and including me (at least three), then et al.
-    const au = p.authors.slice(0, n).map(a => a === DATA.me ? `<b>${a}</b>` : esc(a)).join(', ') + (more ? ', et al.' : '');
+    const suffix = more ? (hasMe ? ', et al.' : `, et al. (incl. <b>${DATA.me}</b>)`) : '';
+    const au = p.authors.slice(0, n).map(a => a === DATA.me ? `<b>${a}</b>` : esc(a)).join(', ') + suffix;
     const links = [
       p.doi && `<a href="https://doi.org/${p.doi}">DOI</a>`,
       p.arxiv && `<a href="https://arxiv.org/abs/${p.arxiv}">arXiv:${p.arxiv}</a>`,
+      p.ads && `<a href="https://ui.adsabs.harvard.edu/abs/${p.ads}">ADS</a>`,
       p.ascl && `<a href="https://ascl.net/${p.ascl}">ascl:${p.ascl}</a>`,
       p.github && `<a href="${p.github}">GitHub</a>`,
     ].filter(Boolean).join(' ');
