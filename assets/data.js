@@ -28,7 +28,7 @@ window.DATA = {
     { year: 2026, kind: 'paper', topic: 'slsim', pin: true,
       title: 'SLSim: a strong lensing population simulation package',
       authors: ['N. Khadka', 'S. Birrer', 'H. Best', 'P. Sharma', 'K.T. Abe', 'X. Tang', 'C. Mistick'], etal: true,
-      venue: 'Preprint', arxiv: '2603.17138' },
+      venue: 'JCAP 12 (2026) 017', doi: '10.1088/779920261030122607', arxiv: '2603.17138' },
     { year: 2026, kind: 'software', topic: 'slsim',
       title: 'SLSim: Strong lensing simulation pipeline',
       authors: ['N. Khadka', 'S. Birrer', 'H. Best', 'P. Sharma', 'K.T. Abe', 'X. Tang', 'C. Mistick'], etal: true,
